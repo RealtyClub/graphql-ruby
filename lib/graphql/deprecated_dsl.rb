@@ -35,7 +35,12 @@ module GraphQL
 
     TYPE_CLASSES.each do |type_class|
       refine type_class.singleton_class do
-        include Methods
+        # Refinement#include was removed in Ruby 3.2; import_methods (Ruby 3.1+) replaces it
+        if respond_to?(:import_methods, true)
+          import_methods Methods
+        else
+          include Methods
+        end
       end
     end
   end
