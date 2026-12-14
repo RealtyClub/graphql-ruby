@@ -118,6 +118,7 @@ require "graphql/string_encoding_error"
 require "graphql/internal_representation"
 require "graphql/static_validation"
 require "graphql/version"
+require "ostruct" # used by graphql/compatibility; json no longer loads it on newer Rubies
 require "graphql/compatibility"
 require "graphql/function"
 require "graphql/filter"
